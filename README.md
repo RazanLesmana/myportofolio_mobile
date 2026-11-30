@@ -136,20 +136,41 @@ lib/
 
 ---
 
+### Assignment 9
+
+1. **Model Experience dan JSON**
+
+   Dengan `FieldRename.snake`, kita cukup pakai `endedAt` di Flutter dan model otomatis mengirim `ended_at` ke Django. Kalau bikin map sendiri di form, nama field ini gampang salah tulis. Untuk `id`, kita pakai `includeToJson: false` karena Django yang membuat ID saat data disimpan.
+
+2. **Memuat daftar dan menangani error**
+
+   `Future` disimpan di `initState()` supaya daftar pengalaman tidak diambil ulang setiap kali `build()` dipanggil. Kalau request gagal, `ApiException` memberi tahu kita status HTTP-nya. Misalnya, saat **Simpan** mendapat `401`, form bisa meminta login lagi. Kalau cuma dapat `null`, penyebabnya tidak jelas.
+
+3. **Login di web dan Flutter**
+
+   Di web, browser mengirim cookie sesi setelah kita login. Di Flutter, token disimpan di `AuthState` lalu dikirim lewat header `Authorization` saat kita menambah pengalaman. Django tetap memakai autentikasi sesi supaya login lewat browser juga bisa dipakai.
+
+4. **CI dan APK**
+
+   Job `build` memakai `very_good_workflows` untuk cek format, analisis kode, dan menjalankan tes. Kalau lulus, `build_apk` membuat APK release dan mengunggahnya sebagai `app-release-apk`. File `*.g.dart` masuk `.gitignore` karena bisa dibuat ulang dari model. Kedua job menjalankan `build_runner` supaya file itu tersedia di CI.
+
+---
+
 ## AI Disclosure
 
 **Tools:** Claude (Anthropic).
 
-**Strategi prompting:** Saya mengunggah file PDF soal Tugas 8 dan zip proyek hasil Tutorial 09, lalu meminta Claude menjelaskan isi tugas dan menunjukkan perubahan apa saja yang perlu dilakukan per file dan per tahap, dengan penjelasan konsepnya dulu sebelum kode.
+**Strategi prompting:** Saya mengunggah file PDF soal Tugas 9 dan zip proyek hasil Tutorial 10, lalu meminta Claude menjelaskan isi tugas dan menunjukkan perubahan apa saja yang perlu dilakukan per file dan per tahap, dengan penjelasan konsepnya dulu sebelum kode.
 
 **Bagian yang dibantu AI:**
 - Membaca checklist Tugas 8 dan menentukan bagian yang perlu ditambahkan ke proyek hasil Tutorial 09.
-- Membantu membuat form edukasi di `lib/screens/education_form.dart` berdasarkan field yang saya pilih, termasuk validasi input dan dialog ringkasan saat tombol Simpan ditekan.
-- Membantu menghubungkan form ke kartu Tambah Edukasi di Home dan opsi Add Education di drawer, lalu menguji kedua jalur navigasi dengan widget test.
-- Menyusun draf jawaban untuk empat pertanyaan reflektif di README sesuai implementasi aplikasi yang kemudian saya pelajari dan koreksi/sesuaikan.
+- Membantu membuat daftar, halaman detail, dan form tambah pengalaman, lalu menghubungkan daftar ke Home dan drawer.
+- Membantu menghubungkan fitur Experience ke API Django dan menguji apakah daftar bisa dibaca tanpa login serta data baru bisa disimpan dengan token.
+- Membantu menyusun dan meringkas jawaban untuk empat pertanyaan reflektif di README berdasarkan kode yang dipakai di proyek.
 
 **Keterbatasan AI dan perbaikan manual:**
 - AI tidak bisa menjalankan `flutter analyze` maupun aplikasi di lingkungannya, jadi saya menjalankan dan memverifikasi sendiri di laptop.
+- AI belum bisa memastikan pengalaman yang ditambah dari Flutter tersimpan di PWS karena endpoint login di PWS masih mengembalikan 404 saat dicek.
 
 **Log chat AI:** 
 https://claude.ai/chat/7ce375eb-ddef-4996-8309-c07ec88a4af3
