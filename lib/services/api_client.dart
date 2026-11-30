@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../models/experience.dart';
 import '../models/project.dart';
 
 class ApiException implements Exception {
@@ -19,6 +20,37 @@ class ApiClient {
   final http.Client _client;
   final String baseUrl;
   static const projects = '/api/v1/projects/';
+
+  static const experiences = '/api/v1/experiences/';
+
+  Future<List<Experience>> getExperiences() async {
+    final response = await _client.get(
+      Uri.parse('$baseUrl$experiences'),
+      headers: {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+    final items = jsonDecode(utf8.decode(response.bodyBytes)) as List;
+    return items
+        .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _post(
+      experiences,
+      body: experience.toJson(),
+      token: token,
+    );
+    if (response.statusCode != 201) {
+      throw ApiException(response.statusCode, response.body);
+    }
+    return Experience.fromJson(
+      jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+    );
+  }
 
   Future<List<Project>> getProjects() async {
     final response = await _client.get(

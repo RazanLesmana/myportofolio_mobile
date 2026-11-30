@@ -1,6 +1,7 @@
 import '../widgets/auth_guard.dart';
 import '../services/auth_state.dart';
 import '../screens/project_list_screen.dart';
+import '../screens/experience_list_screen.dart';
 
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
@@ -75,6 +76,17 @@ class LeftDrawer extends StatelessWidget {
               navigator.pop();
               navigator.push(
                 MaterialPageRoute(builder: (_) => const ProjectListScreen()),
+              );
+            },
+          ),
+          ListTile(
+            title: const Text('Lihat Pengalaman'),
+            leading: const Icon(Icons.work_outline),
+            onTap: () {
+              final navigator = Navigator.of(context);
+              navigator.pop();
+              navigator.push(
+                MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
               );
             },
           ),

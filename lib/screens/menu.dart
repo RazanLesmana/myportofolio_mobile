@@ -13,6 +13,7 @@ class MyHomePage extends StatelessWidget {
     ItemHomepage("Lihat Proyek", Icons.folder, Colors.blue),
     ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.green),
     ItemHomepage("Tambah Edukasi", Icons.school, Colors.indigo),
+    ItemHomepage("Lihat Pengalaman", Icons.work_outline, Colors.teal),
     ItemHomepage("Logout", Icons.logout, Colors.red),
   ];
 

@@ -1,6 +1,7 @@
 import '../widgets/auth_guard.dart';
 import '../services/auth_state.dart';
 import '../screens/project_list_screen.dart';
+import '../screens/experience_list_screen.dart';
 
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,7 @@ class ItemCard extends StatelessWidget {
           if (!context.mounted) return;
           final page = switch (item.name) {
             'Tambah Proyek' => const ProjectFormPage(),
+            'Lihat Pengalaman' => const ExperienceListScreen(),
             'Lihat Proyek' => const ProjectListScreen(),
             _ => const EducationFormPage(),
           };
